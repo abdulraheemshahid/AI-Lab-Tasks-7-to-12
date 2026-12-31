@@ -1,0 +1,21 @@
+Build a single-page Flask app for Lab 12 using the Palmer Penguins dataset
+(penguins_size.csv). My Lab 11 decision tree predicts the species category
+Adelie, Chinstrap or Gentoo. Load model.pkl once with joblib from the
+Python file's folder. Do not fit a new model.
+
+Make one form with the following inputs in this order. Show the units.
+- culmen_length_mm (bill length, decimal, 32.1 to 59.6 mm)
+- culmen_depth_mm (bill depth, decimal, 13.1 to 21.5 mm)
+- flipper_length_mm (whole number, 172 to 231 mm)
+- body_mass_g (whole number, 2700 to 6300 g)
+
+Use the ranges in the CSV as limits for this demo. Check all values on the
+server. Keep the entered values and show which field needs correcting if a
+number is missing, invalid or outside the range. Reject NaN and infinity.
+Make a one-row pandas DataFrame with the same column names and order as
+the model. Call predict and show the estimated species on the same page.
+
+Include a Predict button, two sample sets of measurements and a clear way
+to reset the form. Keep the design easy to use on a phone. Provide
+requirements.txt and run locally with python3 labtask12.py on port 5050.
+Test two valid examples and a negative mass. Capture the results.

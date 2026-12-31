@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Penguin species predictor</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin:0; background:#eaf2f3; color:#122e3f; font:16px/1.4 Arial,sans-serif }
+    main { width:min(690px,94%); margin:clamp(14px,4vh,48px) auto; border-radius:20px;
+           background:white; overflow:hidden; box-shadow:0 12px 35px #14344512 }
+    header { display:flex; align-items:center; justify-content:space-between;
+             background:#133e50; color:white; padding:22px 32px }
+    small { font-size:12px; font-weight:700; letter-spacing:1.6px; color:#a3e6db }
+    h1 { margin:5px 0 0; font: bold 32px/1.2 Georgia,serif }
+    svg { width:85px; flex-shrink:0; margin-left:8px }
+    form { padding:22px 32px 25px }
+    .samples { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:18px }
+    a { color:#076861; text-decoration-thickness:1px; text-underline-offset:3px; font-weight:600 }
+    .samples a:last-child { margin-left:auto }
+    .measures { display:grid; grid-template-columns:1fr 1fr; gap:16px 22px }
+    label { display:block; font-weight:600 }
+    label span { display:block; color:#526b73; font-size:14px; font-weight:400 }
+    input { width:100%; font:inherit; font-size:18px; margin-top:6px; padding:10px 12px;
+            border:1px solid #9ab4bc; border-radius:8px; color:#15394a }
+    input:focus, a:focus, button:focus { outline:3px solid #e5a22c; outline-offset:2px }
+    input[aria-invalid=true] { border-color:#ad4029; background:#fff8f6 }
+    .warning { color:#a3311c; margin-top:4px; font-weight:600 }
+    button { width:100%; background:#076861; color:white; border:0; border-radius:9px;
+             padding:13px; font: bold 17px Arial,sans-serif; cursor:pointer; margin-top:21px }
+    button:hover { background:#034943 }
+    section { background:#e5f5ed; border-radius:10px; padding:13px 18px; margin-top:16px;
+              color:#135a4a; display:flex; align-items:center; justify-content:space-between }
+    strong { font:bold 25px Georgia,serif }
+    p { color:#526b73; margin:16px 0 0; font-size:14px }
+    @media(max-width:550px) {
+      .measures { grid-template-columns:1fr; gap:13px }
+      header, form { padding:18px }
+      h1 { font-size:26px }
+      svg { width:60px }
+      .samples { font-size:14px; gap:9px }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <small>PALMER ARCHIPELAGO</small>
+      <h1>Penguin species predictor</h1>
+    </div>
+    <svg viewBox="0 0 110 100" aria-hidden="true">
+      <circle cx="55" cy="50" r="49" fill="#a3e6db"/>
+      <path fill="#102935" d="M19 82Q14 66 29 44Q32 9 55 9Q80 9 83 43Q98 63 92 82L82 71Q80 91 55 92Q31 90 28 70Z"/>
+      <path fill="white" d="M34 59C33 43 27 16 46 22Q54 25 55 33Q61 16 73 24Q81 29 76 48Q87 82 55 88Q32 85 34 59"/>
+      <circle cx="44" cy="34" r="3" fill="#102935"/>
+      <circle cx="67" cy="34" r="3" fill="#102935"/>
+      <path fill="#f3ab37" d="M46 41L55 38L65 41L55 49Z"/>
+      <ellipse cx="42" cy="89" rx="11" ry="4" fill="#f3ab37"/>
+      <ellipse cx="68" cy="89" rx="11" ry="4" fill="#f3ab37"/>
+    </svg>
+  </header>
+  <form method="post" action="/" novalidate>
+    <div class="samples">
+      Try a sample
+      <a href="/?sample=1">Bird 1</a>
+      <a href="/?sample=2">Bird 2</a>
+      <a href="/">Clear</a>
+    </div>
+    <div class="measures">
+      {% for key, (label, unit, low, high, kind) in fields.items() %}
+      <label>{{ label }} ({{ unit }})
+        <span>{{ low }} to {{ high }} {{ unit }}</span>
+        <input name="{{ key }}" value="{{ entries.get(key, '') }}" required
+               aria-invalid="{{ 'true' if key in errors else 'false' }}"
+               inputmode="{{ 'numeric' if kind.__name__ == 'int' else 'decimal' }}">
+        {% if key in errors %}
+          <span class="warning" role="alert">{{ errors[key] }}</span>
+        {% endif %}
+      </label>
+      {% endfor %}
+    </div>
+    <button type="submit">Predict</button>
+    {% if estimate %}
+      <section role="status">Estimated species <strong>{{ estimate }}</strong></section>
+    {% endif %}
+    <p>This model uses four measurements to estimate one of three species. The ranges come from the Palmer Penguins dataset.</p>
+  </form>
+</main>
+</body>
+</html>
