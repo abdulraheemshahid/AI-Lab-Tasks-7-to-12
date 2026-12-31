@@ -3,7 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 folder = Path(__file__).resolve().parent
-raw_file = folder.parent / "LAB 9" / "penguins_size.csv"
+raw_file = folder.parent / "LAB 09" / "penguins_size.csv"
 birds = pd.read_csv(raw_file)
 
 print("Shape:", birds.shape)

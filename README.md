@@ -7,9 +7,9 @@ Each folder has a Python program and a Word report with test outputs. Labs 9–1
 
 | Lab | Practical | Main files |
 | --- | --- | --- |
-| [7](LAB%207/) | Campus Helpdesk Assistant | [Python](LAB%207/labtask7.py) · [Report](LAB%207/Lab7_Report.docx) |
-| [8](LAB%208/) | Student Campus Guide | [Python](LAB%208/labtask8.py) · [Report](LAB%208/Lab8_Report.docx) |
-| [9](LAB%209/) | Load and inspect the CSV | [Python](LAB%209/labtask9.py) · [Original CSV](LAB%209/penguins_size.csv) · [Report](LAB%209/Lab9_Report.docx) |
+| [7](LAB%2007/) | Campus Helpdesk Assistant | [Python](LAB%2007/labtask7.py) · [Report](LAB%2007/Lab7_Report.docx) |
+| [8](LAB%2008/) | Student Campus Guide | [Python](LAB%2008/labtask8.py) · [Report](LAB%2008/Lab8_Report.docx) |
+| [9](LAB%2009/) | Load and inspect the CSV | [Python](LAB%2009/labtask9.py) · [Original CSV](LAB%2009/penguins_size.csv) · [Report](LAB%2009/Lab9_Report.docx) |
 | [10](LAB%2010/) | Explore and clean the measurements | [Python](LAB%2010/labtask10.py) · [Clean CSV](LAB%2010/penguins_clean.csv) · [Plot](LAB%2010/bill_measurements.png) · [Report](LAB%2010/Lab10_Report.docx) |
 | [11](LAB%2011/) | Train and test a decision tree | [Python](LAB%2011/labtask11.py) · [Test predictions](LAB%2011/test_predictions.csv) · [Report](LAB%2011/Lab11_Report.docx) |
 | [12](LAB%2012/) | Flask species predictor | [Prompt](LAB%2012/AI_Prompt.txt) · [Flask](LAB%2012/labtask12.py) · [Form](LAB%2012/templates/index.html) · [Report and screenshots](LAB%2012/Lab12_Report.docx) |
@@ -21,8 +21,8 @@ Download and extract the whole repository. Keep the folder names together. Open 
 Labs 7 and 8 only need Python. Run each program again for another question.
 
 ```bash
-python3 "LAB 7/labtask7.py"
-python3 "LAB 8/labtask8.py"
+python3 "LAB 07/labtask7.py"
+python3 "LAB 08/labtask8.py"
 ```
 
 For Labs 9–12, install the packages once in a virtual environment.
@@ -38,7 +38,7 @@ On Windows, use `py -3.12 -m venv .venv`, activate with `.venv\Scripts\activate.
 To reproduce the full workflow, run these in order.
 
 ```bash
-python3 "LAB 9/labtask9.py"
+python3 "LAB 09/labtask9.py"
 python3 "LAB 10/labtask10.py"
 python3 "LAB 11/labtask11.py"
 python3 "LAB 12/labtask12.py"
